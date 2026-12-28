@@ -1,0 +1,1479 @@
+/* ==========================================================================
+   Merge Master — тёмная неоновая тема
+   ========================================================================== */
+
+:root {
+  --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Unbounded', 'Manrope', 'Segoe UI', system-ui, sans-serif;
+
+  --bg: #050611;
+  --text: #f5f7ff;
+  --muted: #8f9ac8;
+
+  --cyan: #4fe8ff;
+  --pink: #ff4fd8;
+
+  --stroke: rgba(140, 162, 255, 0.16);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+  overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  background:
+    radial-gradient(62% 44% at 10% 2%, rgba(95, 74, 255, 0.34), transparent 72%),
+    radial-gradient(52% 40% at 98% 24%, rgba(255, 79, 216, 0.18), transparent 72%),
+    radial-gradient(76% 50% at 50% 108%, rgba(45, 214, 255, 0.2), transparent 70%),
+    #050611;
+}
+
+/* Звёздное поле на фоне */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.4px),
+    radial-gradient(rgba(140, 200, 255, 0.42) 1px, transparent 1.5px);
+  background-size: 67px 67px, 109px 109px;
+  background-position: 12px 24px, 40px 70px;
+  opacity: 0.24;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.35) 62%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.35) 62%, transparent 96%);
+}
+
+button {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ==========================================================================
+   Каркас приложения
+   ========================================================================== */
+
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  padding-top: var(--safe-top);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Шапка
+   ========================================================================== */
+
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px 16px 5px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: #050611;
+  font-size: 21px;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--cyan) 0%, #7f88ff 50%, var(--pink) 100%);
+  box-shadow:
+    0 0 26px rgba(80, 210, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+.brand__mark span {
+  display: block;
+  transform: translateY(-1px);
+  animation: markPulse 3.6s ease-in-out infinite;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1;
+}
+
+.brand__kicker {
+  margin-bottom: 5px;
+  color: var(--cyan);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  white-space: nowrap;
+}
+
+.brand__name {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 4.2vw, 17px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+  min-width: 0;
+  line-height: 1;
+  text-align: right;
+}
+
+.score__label {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.score__value {
+  display: inline-block;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 10vw, 3.25rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  white-space: nowrap;
+  transform-origin: right center;
+  background: linear-gradient(102deg, #ffffff 4%, #9df4ff 46%, #ff9be9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(89, 224, 255, 0.36));
+}
+
+.score__value.is-long {
+  font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+  letter-spacing: -0.055em;
+}
+
+/* ==========================================================================
+   Строка «Следующий / Рекорд»
+   ========================================================================== */
+
+.meta {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 2px 16px 8px;
+}
+
+.chip {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(28, 34, 76, 0.58), rgba(13, 17, 42, 0.62));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.chip__label {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chip__value {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.chip--next {
+  border-color: rgba(108, 186, 255, 0.2);
+}
+
+.next-preview {
+  display: inline-block;
+  flex: none;
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 21px;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px var(--next-color, var(--cyan)));
+  transform-origin: center;
+}
+
+/* ==========================================================================
+   Игровая сцена
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 10px;
+  overflow: hidden;
+  border: 1px solid rgba(133, 157, 255, 0.14);
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(12, 16, 42, 0.6) 0%, rgba(8, 10, 28, 0.3) 55%, rgba(8, 10, 28, 0.48) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 16px 44px rgba(0, 0, 0, 0.36);
+  isolation: isolate;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(162, 196, 255, 0.42) 0.8px, transparent 1.2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.28) 0.7px, transparent 1.1px);
+  background-size: 47px 47px, 73px 73px;
+  background-position: 10px 14px, 33px 41px;
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, transparent 42%, transparent 68%, rgba(0, 0, 0, 0.5) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, transparent 42%, transparent 68%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.stage::after {
+  content: '';
+  position: absolute;
+  top: -76px;
+  left: 50%;
+  z-index: 0;
+  width: 320px;
+  height: 210px;
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgba(88, 120, 255, 0.26), transparent 68%);
+  filter: blur(10px);
+  transform: translateX(-50%);
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage.is-aiming canvas {
+  cursor: grabbing;
+}
+
+.stage.is-targeting {
+  border-color: rgba(255, 103, 223, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 16px 44px rgba(0, 0, 0, 0.36),
+    0 0 30px rgba(255, 79, 216, 0.15);
+}
+
+.stage.is-targeting canvas {
+  cursor: crosshair;
+}
+
+.stage canvas:focus-visible {
+  outline: 2px solid rgba(79, 232, 255, 0.55);
+  outline-offset: -5px;
+  border-radius: 24px;
+}
+
+/* Красная виньетка при приближении к линии проигрыша */
+.danger-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(125% 58% at 50% 0%, rgba(255, 56, 104, 0.55), rgba(255, 56, 104, 0.08) 56%, transparent 75%);
+  mix-blend-mode: screen;
+}
+
+/* Подсказки поверх сцены */
+.gesture-hint,
+.mode-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  padding: 7px 13px;
+  border: 1px solid rgba(124, 235, 255, 0.24);
+  border-radius: 999px;
+  color: rgba(238, 245, 255, 0.94);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(10, 14, 36, 0.74);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.28),
+    0 0 18px rgba(79, 232, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transform: translateX(-50%);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.gesture-hint.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -8px);
+}
+
+.gesture-hint__short,
+.mode-banner__short {
+  display: none;
+}
+
+.mode-banner {
+  border-color: rgba(255, 111, 224, 0.48);
+  color: #ffe9fb;
+  background: rgba(30, 12, 42, 0.82);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.28),
+    0 0 24px rgba(255, 79, 216, 0.24);
+  animation: bannerPulse 1.7s ease-in-out infinite;
+}
+
+.toast {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 6;
+  max-width: 92%;
+  padding: 8px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(140, 164, 255, 0.24);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(9, 12, 32, 0.92);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Уведомление поверх экрана «Игра окончена» (например, ошибка рекламы) */
+.toast.is-overlay {
+  position: fixed;
+  top: calc(10px + var(--safe-top));
+  bottom: auto;
+  z-index: 60;
+  max-width: min(92vw, 420px);
+  border-color: rgba(255, 170, 120, 0.4);
+  background: rgba(24, 14, 32, 0.96);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(255, 150, 90, 0.16);
+}
+
+/* ==========================================================================
+   Экран окончания игры
+   ========================================================================== */
+
+.gameover {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px;
+  overflow-y: auto;
+  background: radial-gradient(92% 72% at 50% 34%, rgba(36, 20, 74, 0.64), rgba(4, 5, 16, 0.86) 74%);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: overlayIn 0.28s ease both;
+}
+
+.gameover__card {
+  width: 100%;
+  max-width: 326px;
+  padding: 22px 20px 20px;
+  text-align: center;
+  border: 1px solid rgba(157, 179, 255, 0.24);
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(28, 33, 74, 0.97), rgba(10, 12, 32, 0.98));
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 0 46px rgba(113, 94, 255, 0.2);
+  animation: cardIn 0.44s cubic-bezier(0.17, 0.89, 0.32, 1.12) both;
+}
+
+.gameover__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border: 1px solid rgba(255, 126, 180, 0.36);
+  border-radius: 22px;
+  font-size: 32px;
+  line-height: 1;
+  background: linear-gradient(145deg, rgba(255, 79, 118, 0.25), rgba(255, 79, 216, 0.16));
+  box-shadow:
+    0 0 30px rgba(255, 79, 150, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.gameover__eyebrow {
+  margin: 0 0 7px;
+  color: #ff8fb4;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.gameover h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 5.4vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.gameover__record {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: #241504;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, #ffe680, #ffb85c);
+  box-shadow: 0 0 22px rgba(255, 193, 89, 0.42);
+  animation: recordGlow 1.8s ease-in-out infinite;
+}
+
+.gameover__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 16px 0 14px;
+}
+
+.stat {
+  min-width: 0;
+  padding: 11px 8px 10px;
+  border: 1px solid rgba(136, 158, 255, 0.13);
+  border-radius: 17px;
+  background: rgba(7, 9, 26, 0.55);
+}
+
+.stat span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stat strong {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 4.8vw, 1.32rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stat:first-child strong {
+  background: linear-gradient(100deg, #ffffff, #93f3ff 55%, #ff9be9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 52px;
+  border-radius: 17px;
+  color: #050714;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: linear-gradient(100deg, #6ceaff 0%, #918dff 48%, #ff7de3 100%);
+  box-shadow:
+    0 12px 28px rgba(111, 120, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 34px rgba(111, 120, 255, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn-primary:active {
+  transform: scale(0.975);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.65);
+  outline-offset: 3px;
+}
+
+.btn-primary span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.gameover__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* «Вторая жизнь (за рекламу)» — тёплая золотая кнопка, заметная на фоне неона */
+.btn-revive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 50px;
+  padding: 0 12px;
+  border-radius: 17px;
+  color: #261405;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: linear-gradient(100deg, #ffe787 0%, #ffc15f 46%, #ff947a 100%);
+  box-shadow:
+    0 12px 28px rgba(255, 161, 86, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-revive:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow:
+    0 14px 34px rgba(255, 161, 86, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.btn-revive:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.btn-revive:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 3px;
+}
+
+.btn-revive:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.btn-revive__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 9px;
+  color: #ffe9b7;
+  background: rgba(41, 18, 4, 0.84);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-revive__icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.btn-revive__note {
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.btn-revive__loading {
+  display: none;
+}
+
+.btn-revive.is-loading .btn-revive__wide {
+  display: none;
+}
+
+.btn-revive.is-loading .btn-revive__loading {
+  display: inline;
+}
+
+.btn-revive.is-loading .btn-revive__icon {
+  animation: adPulse 0.9s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Панель бустеров
+   ========================================================================== */
+
+.booster-bar {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 11px 12px calc(12px + var(--safe-bottom));
+}
+
+.booster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 62px;
+  padding: 8px 12px 8px 10px;
+  overflow: visible;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 1px solid rgba(138, 160, 255, 0.2);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(30, 37, 82, 0.84), rgba(13, 17, 43, 0.88));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 12px 26px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.12s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease,
+    filter 0.2s ease;
+}
+
+.booster:hover:not(:disabled) {
+  border-color: rgba(138, 196, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 28px rgba(0, 0, 0, 0.3),
+    0 0 22px rgba(83, 170, 255, 0.15);
+}
+
+.booster:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.booster:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.booster:disabled {
+  cursor: default;
+  opacity: 0.44;
+  filter: saturate(0.55);
+}
+
+.booster__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(125, 229, 255, 0.28);
+  border-radius: 13px;
+  color: #93f3ff;
+  background: linear-gradient(145deg, rgba(79, 232, 255, 0.22), rgba(124, 108, 255, 0.16));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booster--shake .booster__icon {
+  border-color: rgba(255, 125, 225, 0.28);
+  color: #ff9ce9;
+  background: linear-gradient(145deg, rgba(255, 79, 216, 0.22), rgba(124, 108, 255, 0.18));
+}
+
+.booster__icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.booster__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding-right: 10px;
+}
+
+.booster__title {
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.booster__hint {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.booster__badge {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  border: 2px solid #0a0d22;
+  border-radius: 999px;
+  color: #070a19;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, #8cf5ff, #b399ff);
+  box-shadow: 0 0 14px rgba(79, 232, 255, 0.42);
+  transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.booster--shake .booster__badge {
+  background: linear-gradient(135deg, #ffc0f2, #ff7add);
+  box-shadow: 0 0 14px rgba(255, 79, 216, 0.42);
+}
+
+.booster__count {
+  display: inline;
+}
+
+.booster__ad-icon {
+  display: none;
+  width: 13px;
+  height: 13px;
+}
+
+/* Заряды закончились: вместо числа — значок рекламы, клик даёт +1 заряд */
+.booster.is-ad {
+  border-color: rgba(255, 196, 110, 0.3);
+}
+
+.booster.is-ad .booster__badge {
+  color: #2a1500;
+  background: linear-gradient(135deg, #ffe787, #ffad52);
+  box-shadow: 0 0 16px rgba(255, 184, 84, 0.52);
+}
+
+.booster.is-ad .booster__count {
+  display: none;
+}
+
+.booster.is-ad .booster__ad-icon {
+  display: block;
+}
+
+.booster.is-ad .booster__hint {
+  color: #ffd68c;
+}
+
+.booster.is-loading:disabled {
+  cursor: wait;
+  opacity: 0.82;
+  filter: none;
+}
+
+.booster.is-loading .booster__badge,
+.booster.is-loading .booster__icon {
+  animation: adPulse 0.9s ease-in-out infinite;
+}
+
+.booster.is-active {
+  border-color: rgba(255, 103, 223, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(255, 103, 223, 0.35),
+    0 0 28px rgba(255, 79, 216, 0.28);
+  animation: boosterActive 1.3s ease-in-out infinite;
+}
+
+.booster.is-active .booster__icon {
+  color: #fff;
+  background: linear-gradient(145deg, rgba(255, 79, 216, 0.42), rgba(124, 108, 255, 0.28));
+  box-shadow: 0 0 18px rgba(255, 79, 216, 0.4);
+}
+
+/* ==========================================================================
+   Фатальная ошибка (например, CDN Matter.js недоступен)
+   ========================================================================== */
+
+.fatal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: #ffd7e4;
+  font-size: 14px;
+  line-height: 1.55;
+  background: rgba(5, 6, 17, 0.96);
+}
+
+.fatal p {
+  max-width: 320px;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Анимации
+   ========================================================================== */
+
+@keyframes markPulse {
+  0%, 100% { transform: translateY(-1px) scale(1) rotate(0deg); }
+  50% { transform: translateY(-1px) scale(1.12) rotate(12deg); }
+}
+
+@keyframes bannerPulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 20px rgba(255, 79, 216, 0.2); }
+  50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 30px rgba(255, 79, 216, 0.38); }
+}
+
+@keyframes boosterActive {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes recordGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 193, 89, 0.34); }
+  50% { box-shadow: 0 0 28px rgba(255, 193, 89, 0.58); }
+}
+
+@keyframes adPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.62; transform: scale(0.95); }
+}
+
+/* ==========================================================================
+   Адаптивность
+   ========================================================================== */
+
+/* Невысокие экраны (например, 640×360, старые iPhone SE) */
+@media (max-height: 700px) {
+  .topbar {
+    min-height: 62px;
+    padding: 8px 16px 3px;
+  }
+
+  .brand__mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+
+  .brand__kicker {
+    margin-bottom: 4px;
+    font-size: 8px;
+  }
+
+  .brand__name {
+    font-size: 14px;
+  }
+
+  .score__value {
+    font-size: clamp(2rem, 8.6vw, 2.8rem);
+  }
+
+  .meta {
+    padding-bottom: 6px;
+  }
+
+  .chip {
+    height: 32px;
+  }
+
+  .next-preview {
+    font-size: 19px;
+  }
+
+  .booster-bar {
+    padding-top: 8px;
+    padding-bottom: calc(9px + var(--safe-bottom));
+  }
+
+  .booster {
+    height: 55px;
+    border-radius: 18px;
+  }
+
+  .booster__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .booster__hint {
+    display: none;
+  }
+
+  .gameover__card {
+    padding: 17px 16px 16px;
+  }
+
+  .gameover__icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+    border-radius: 17px;
+    font-size: 25px;
+  }
+
+  .gameover__stats {
+    margin: 12px 0 10px;
+  }
+
+  .stat {
+    padding: 8px 6px;
+  }
+
+  .gameover__actions {
+    gap: 8px;
+  }
+
+  .btn-primary,
+  .btn-revive {
+    height: 46px;
+  }
+}
+
+/* Узкие экраны (320 px) */
+@media (max-width: 360px) {
+  .topbar {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .meta {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .stage {
+    margin: 0 8px;
+    border-radius: 22px;
+  }
+
+  .booster-bar {
+    gap: 8px;
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .booster {
+    gap: 8px;
+    padding-right: 9px;
+    padding-left: 8px;
+  }
+
+  .booster__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .booster__title {
+    font-size: 12px;
+  }
+
+  .booster__hint {
+    display: none;
+  }
+
+  .gesture-hint {
+    padding: 6px 11px;
+    font-size: 10px;
+  }
+}
+
+/* Очень низкие горизонтальные экраны: компактная шапка и панель */
+@media (max-height: 520px) {
+  .topbar {
+    min-height: 50px;
+    padding-top: 4px;
+    padding-bottom: 2px;
+  }
+
+  .brand__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  .brand__kicker {
+    display: none;
+  }
+
+  .brand__name {
+    font-size: 13px;
+  }
+
+  .score__label {
+    margin-bottom: 1px;
+    font-size: 8px;
+  }
+
+  .score__value {
+    font-size: clamp(1.75rem, 6.8vw, 2.4rem);
+  }
+
+  .meta {
+    padding-top: 0;
+    padding-bottom: 4px;
+  }
+
+  .chip {
+    height: 28px;
+    border-radius: 10px;
+  }
+
+  .chip__label {
+    font-size: 8.5px;
+  }
+
+  .next-preview {
+    font-size: 17px;
+  }
+
+  .booster-bar {
+    padding-top: 6px;
+    padding-bottom: calc(6px + var(--safe-bottom));
+  }
+
+  .booster {
+    height: 46px;
+    border-radius: 15px;
+  }
+
+  .booster__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .booster__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .booster__badge {
+    top: -6px;
+    min-width: 20px;
+    height: 20px;
+    font-size: 9px;
+  }
+
+  .gameover {
+    align-items: flex-start;
+  }
+
+  .gameover__card {
+    max-width: 300px;
+  }
+}
+
+/* Горизонтальная ориентация: сцена в центре, элементы управления по бокам */
+@media (orientation: landscape) and (max-height: 540px) {
+  .app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'top stage boosters'
+      'meta stage boosters';
+    column-gap: 12px;
+    max-width: 100vw;
+    padding:
+      calc(8px + var(--safe-top))
+      calc(12px + env(safe-area-inset-right, 0px))
+      calc(8px + var(--safe-bottom))
+      calc(12px + env(safe-area-inset-left, 0px));
+  }
+
+  .topbar {
+    grid-area: top;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 0;
+    padding: 8px 8px 0;
+  }
+
+  .score {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .score__value {
+    font-size: clamp(1.9rem, 9.5vh, 3rem);
+    transform-origin: left center;
+  }
+
+  .score__value.is-long {
+    font-size: clamp(1.55rem, 7.2vh, 2.3rem);
+  }
+
+  .meta {
+    grid-area: meta;
+    flex-direction: column;
+    align-self: start;
+    gap: 7px;
+    padding: 10px 8px 0;
+  }
+
+  .chip {
+    flex: none;
+    width: 100%;
+    height: 32px;
+  }
+
+  .stage {
+    grid-area: stage;
+    align-self: center;
+    justify-self: center;
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    aspect-ratio: 420 / 680;
+    border-radius: 24px;
+  }
+
+  .booster-bar {
+    grid-area: boosters;
+    grid-template-columns: 1fr;
+    align-content: center;
+    align-self: center;
+    gap: 14px;
+    width: 100%;
+    padding: 0 8px;
+  }
+
+  .booster {
+    gap: 9px;
+    height: 58px;
+    padding: 8px 8px 8px 9px;
+    border-radius: 18px;
+  }
+
+  .booster__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  .booster__body {
+    padding-right: 0;
+  }
+
+  .booster__title {
+    font-size: 12.5px;
+  }
+
+  .gesture-hint,
+  .mode-banner {
+    top: 7px;
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+
+  .toast {
+    bottom: 8px;
+  }
+
+  /*
+   * В ландшафте центральная сцена узкая (~188–230 px), поэтому экран
+   * «Игра окончена» раскрывается на весь Mini App поверх всех панелей.
+   */
+  .app.is-gameover .stage {
+    z-index: 30;
+    overflow: visible;
+  }
+
+  .gameover {
+    position: fixed;
+    inset:
+      calc(6px + var(--safe-top))
+      calc(6px + env(safe-area-inset-right, 0px))
+      calc(6px + var(--safe-bottom))
+      calc(6px + env(safe-area-inset-left, 0px));
+    z-index: 40;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid rgba(157, 179, 255, 0.22);
+    border-radius: 24px;
+    background: radial-gradient(92% 78% at 50% 34%, rgba(36, 20, 74, 0.86), rgba(4, 5, 16, 0.97) 78%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .gameover__card {
+    max-width: 340px;
+    padding: 14px 18px;
+    border-radius: 22px;
+  }
+
+  .gameover__icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 5px;
+    border-radius: 12px;
+    font-size: 20px;
+  }
+
+  .gameover__eyebrow {
+    margin-bottom: 3px;
+    font-size: 8px;
+  }
+
+  .gameover h2 {
+    font-size: 1.1rem;
+  }
+
+  .gameover__record {
+    margin-top: 5px;
+    padding: 3px 9px;
+    font-size: 8.5px;
+  }
+
+  .gameover__stats {
+    gap: 7px;
+    margin: 8px 0;
+  }
+
+  .stat {
+    padding: 5px 5px 4px;
+    border-radius: 12px;
+  }
+
+  .stat span {
+    margin-bottom: 2px;
+    font-size: 8px;
+  }
+
+  .stat strong {
+    font-size: 1rem;
+  }
+
+  .gameover__actions {
+    gap: 6px;
+  }
+
+  .btn-primary,
+  .btn-revive {
+    height: 38px;
+    border-radius: 12px;
+    font-size: 12.5px;
+  }
+
+  .btn-primary span {
+    font-size: 15px;
+  }
+
+  .btn-revive__icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+
+  .btn-revive__icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .toast.is-overlay {
+    top: calc(6px + var(--safe-top));
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+}
+
+/* Совсем компактная сцена в горизонтальной ориентации: короткие подсказки */
+@media (orientation: landscape) and (max-height: 380px) {
+  .gesture-hint__wide,
+  .mode-banner__wide {
+    display: none;
+  }
+
+  .gesture-hint__short,
+  .mode-banner__short {
+    display: inline;
+  }
+
+  /* На высоте 320 px декоративная иконка съедает место — прячем её. */
+  .gameover__icon {
+    display: none;
+  }
+}
+
+/* Уважение к настройке «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

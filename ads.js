@@ -1,19 +1,18 @@
 /**
  * ads.js — обёртка над рекламным SDK AdsGram (rewarded video).
  *
- * Перед публикацией замените ADSGRAM_BLOCK_ID на ID рекламного блока
- * из личного кабинета AdsGram (https://adsgram.ai).
+ * Рекламный блок (Unit ID) из личного кабинета AdsGram: 68552.
  *
  * showRewardedAd(onReward) возвращает Promise<boolean>:
  *   true  — ролик досмотрен, onReward() уже вызван;
  *   false — реклама не загрузилась / закрыта / SDK недоступен,
  *           пользователь увидел всплывающее уведомление.
  */
-const ADSGRAM_BLOCK_ID = "YOUR_BLOCK_ID";
+const ADSGRAM_BLOCK_ID = "68552";
 
-// AdsGram принимает только числовой ID (или 'int-123...'). Пока в константе
-// стоит заглушка, init() не вызываем: иначе SDK показывает alert и бросает
-// AdsgramError, ломая загрузку страницы. После замены ID выполняется ровно:
+// AdsGram принимает только числовой ID (или 'int-123...'). Проверка защищает
+// страницу от падения, если ID случайно окажется невалидным: иначе SDK
+// показывает alert и бросает AdsgramError. Для валидного ID выполняется:
 //   const AdController = window.Adsgram?.init({ blockId: ADSGRAM_BLOCK_ID });
 const ADSGRAM_BLOCK_VALID = /^(int-)?\d+$/.test(ADSGRAM_BLOCK_ID);
 

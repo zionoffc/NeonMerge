@@ -38,6 +38,8 @@
   const CIRCLE_SIDES = 40;
   const BEST_KEY = 'merge-master-best-v1';
   const REVIVE_REMOVE_COUNT = 4;
+  const COMBO_WINDOW_MS = 2000;
+  const COMBO_POPUP_MS = 1350;
 
   const EMOJI_FONT = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif';
   const UI_FONT = '"Manrope", "Segoe UI", sans-serif';
@@ -136,6 +138,10 @@
         canvas: document.getElementById('gameCanvas'),
         score: document.getElementById('score'),
         best: document.getElementById('bestScore'),
+        soundToggle: document.getElementById('soundToggle'),
+        comboPop: document.getElementById('comboPop'),
+        comboPopTitle: document.getElementById('comboPopTitle'),
+        comboPopBonus: document.getElementById('comboPopBonus'),
         nextChip: document.getElementById('nextChip'),
         nextEmoji: document.getElementById('nextPreview'),
         dangerVignette: document.getElementById('dangerVignette'),
@@ -148,6 +154,7 @@
         recordBadge: document.getElementById('recordBadge'),
         reviveBtn: document.getElementById('reviveBtn'),
         restartBtn: document.getElementById('restartBtn'),
+        challengeBtn: document.getElementById('challengeBtn'),
       };
 
       this.ctx = this.dom.canvas.getContext('2d');
@@ -186,6 +193,11 @@
       this._toastTimer = 0;
       this._scoreAnimation = null;
       this._vignetteOpacity = 0;
+
+      // Комбо: серия слияний, каждое следующее — не позже 2 секунд после прошлого.
+      this.comboCount = 0;
+      this.lastMergeAt = -Infinity;
+      this._comboPopTimer = 0;
 
       // «Вторая жизнь» за рекламу: доступна один раз за партию.
       this.reviveAvailable = true;
@@ -460,6 +472,21 @@
       if (this.dom.reviveBtn) {
         this.dom.reviveBtn.addEventListener('click', () => this._onReviveClick());
       }
+      if (this.dom.challengeBtn) {
+        this.dom.challengeBtn.addEventListener('click', () => this._challengeFriend());
+      }
+      if (this.dom.soundToggle) {
+        this.dom.soundToggle.addEventListener('click', () => this._toggleSound());
+      }
+      this._syncSoundUI();
+
+      // Web Audio можно запустить только из пользовательского жеста, поэтому
+      // «будим» AudioContext при первом касании/клике/нажатии клавиши.
+      const unlockAudio = () => {
+        if (global.MergeAudio) global.MergeAudio.unlock();
+      };
+      global.addEventListener('pointerdown', unlockAudio, { passive: true });
+      global.addEventListener('keydown', unlockAudio);
 
       // Досохраняем рекорд в CloudStorage, если игрок свернул Mini App.
       const flushBest = () => {
@@ -470,6 +497,76 @@
         if (document.visibilityState === 'hidden') flushBest();
       });
       global.addEventListener('pagehide', flushBest);
+    }
+
+    /* ================================================================ */
+    /*  Звук                                                             */
+    /* ================================================================ */
+
+    _syncSoundUI() {
+      const btn = this.dom.soundToggle;
+      if (!btn) return;
+
+      const enabled = Boolean(global.MergeAudio && global.MergeAudio.isEnabled());
+      btn.classList.toggle('is-muted', !enabled);
+      btn.setAttribute('aria-pressed', String(enabled));
+      btn.setAttribute('aria-label', enabled ? 'Выключить звук' : 'Включить звук');
+      btn.title = enabled ? 'Звук включён' : 'Звук выключен';
+    }
+
+    _toggleSound() {
+      const audio = global.MergeAudio;
+      if (!audio) return;
+
+      const enabled = audio.toggle();
+      this._syncSoundUI();
+
+      if (enabled) {
+        audio.unlock();
+        audio.playUi();
+      }
+
+      this.showToast(enabled ? 'Звук включён' : 'Звук выключен', 1200);
+    }
+
+    _playDropSound(level) {
+      if (global.MergeAudio) global.MergeAudio.playDrop(level);
+    }
+
+    _playMergeSound(level) {
+      if (global.MergeAudio) global.MergeAudio.playMerge(level);
+    }
+
+    /* ================================================================ */
+    /*  Вызов другу через Telegram                                      */
+    /* ================================================================ */
+
+    _challengeFriend() {
+      if (!this.tg) {
+        this.showToast('Бросить вызов другу можно внутри Telegram', 2000);
+        return;
+      }
+
+      const switchInlineQuery = global.Telegram && global.Telegram.WebApp
+        ? global.Telegram.WebApp.switchInlineQuery
+        : null;
+
+      if (typeof switchInlineQuery !== 'function') {
+        this.showToast('Обновите Telegram, чтобы бросить вызов', 2000);
+        return;
+      }
+
+      const score = this.score;
+
+      try {
+        global.Telegram?.WebApp?.switchInlineQuery?.(
+          `Я набрал ${score} очков в Neon Merge! Сможешь побить мой рекорд?`,
+          ['users', 'groups', 'channels']
+        );
+      } catch (error) {
+        console.warn('[Telegram] switchInlineQuery:', error);
+        this.showToast('Не удалось открыть выбор чата', 2000);
+      }
     }
 
     _bindResize() {
@@ -558,6 +655,7 @@
       this.onboarding = Boolean(firstRun);
       this.reviveAvailable = true;
       this.reviveLoading = false;
+      this._resetCombo();
       this.danger = 0;
       this.dangerTarget = 0;
       this.camera.trauma = 0;
@@ -611,6 +709,7 @@
 
       this.state = 'gameover';
       this.cancelAim();
+      this._resetCombo();
       global.Boosters.onGameOver();
       this.accumulator = 0;
 
@@ -739,6 +838,7 @@
       this._vignetteOpacity = 0;
       this.dom.dangerVignette.style.opacity = '0';
       this.camera.trauma = 0;
+      this._resetCombo();
       this.state = 'playing';
 
       // Если раунд оборвался во время кулдауна — сразу выдаём следующий шар.
@@ -1129,6 +1229,7 @@
       this.onboarding = false;
 
       this._spawnDropSpark(x, WORLD.dropY + data.radius, data.color);
+      this._playDropSound(level);
       this._syncAimState();
       this._syncOverlays();
       this._haptic('light');
@@ -1192,6 +1293,11 @@
         this._removeFruitBody(a);
         this._removeFruitBody(b);
 
+        // Комбо считается по факту слияния: серия из 2+ слияний подряд
+        // (каждое не позже 2 секунд после предыдущего) даёт бонусные очки.
+        const combo = this._registerComboMerge();
+        const points = Math.round(data.points * combo.multiplier);
+
         if (level < MAX_LEVEL) {
           const next = LEVELS[level + 1];
           const x = clamp(mx, WORLD.left + next.radius + 0.5, WORLD.right - next.radius - 0.5);
@@ -1204,8 +1310,11 @@
           });
 
           this._spawnMergeBurst(mx, my, data.color, next.color, level);
-          this._addScore(data.points, mx, my - Math.min(data.radius, 26), data.color, {
+          this._playMergeSound(level + 1);
+          this._addScore(points, mx, my - Math.min(data.radius, 26), data.color, {
             big: level >= 7,
+            basePoints: data.points,
+            combo,
           });
           this._addCameraShake(0.22 + level * 0.045);
           this._haptic(level >= 6 ? 'medium' : 'light');
@@ -1213,13 +1322,85 @@
           // Два арбуза — «большой взрыв»: оба исчезают и приносят максимум очков.
           this._spawnMergeBurst(mx, my, data.color, '#ffe27a', level, true);
           this._spawnMegaBurst(mx, my);
-          this._addScore(data.points, mx, my - 36, '#ffe27a', {
+          this._playMergeSound(MAX_LEVEL);
+          this._addScore(points, mx, my - 36, '#ffe27a', {
             big: true,
             color: '#ffe27a',
+            basePoints: data.points,
+            combo,
           });
           this._addCameraShake(0.9);
           this._haptic('heavy');
         }
+      }
+    }
+
+    /* ================================================================ */
+    /*  Комбо                                                           */
+    /* ================================================================ */
+
+    /**
+     * Регистрирует очередное слияние и возвращает множитель очков.
+     *   1-е слияние           → ×1
+     *   2-е подряд (≤ 2 сек)  → ×1.5, попап «COMBO x2!»
+     *   3-е и далее подряд    → ×2,   попап «COMBO x3!» / «COMBO x4!»…
+     */
+    _registerComboMerge() {
+      const now = this.clock;
+      const withinWindow = this.comboCount > 0 && (now - this.lastMergeAt) <= COMBO_WINDOW_MS;
+
+      this.comboCount = withinWindow ? this.comboCount + 1 : 1;
+      this.lastMergeAt = now;
+
+      let multiplier = 1;
+      if (this.comboCount === 2) multiplier = 1.5;
+      else if (this.comboCount >= 3) multiplier = 2;
+
+      if (this.comboCount >= 2) {
+        this._showComboPopup(this.comboCount, multiplier);
+      }
+
+      return { count: this.comboCount, multiplier };
+    }
+
+    _formatComboMultiplier(multiplier) {
+      return multiplier === 1.5 ? '1.5' : String(multiplier);
+    }
+
+    _showComboPopup(count, multiplier) {
+      const pop = this.dom.comboPop;
+      if (!pop) return;
+
+      this.dom.comboPopTitle.textContent = `COMBO x${count}!`;
+      this.dom.comboPopBonus.textContent = `Бонус ×${this._formatComboMultiplier(multiplier)}`;
+
+      // Перезапускаем CSS-анимацию, даже если комбо пришло сразу за комбо.
+      pop.classList.remove('is-visible');
+      void pop.offsetWidth;
+      pop.classList.add('is-visible');
+
+      global.clearTimeout(this._comboPopTimer);
+      this._comboPopTimer = global.setTimeout(() => {
+        pop.classList.remove('is-visible');
+        this._comboPopTimer = 0;
+      }, COMBO_POPUP_MS);
+    }
+
+    _resetCombo() {
+      this.comboCount = 0;
+      this.lastMergeAt = -Infinity;
+      if (this._comboPopTimer) {
+        global.clearTimeout(this._comboPopTimer);
+        this._comboPopTimer = 0;
+      }
+      if (this.dom.comboPop) this.dom.comboPop.classList.remove('is-visible');
+    }
+
+    /** Сбрасывает серию, если с прошлого слияния прошло больше 2 секунд. */
+    _updateComboWindow() {
+      if (this.comboCount > 0 && this.clock - this.lastMergeAt > COMBO_WINDOW_MS) {
+        this.comboCount = 0;
+        this.lastMergeAt = -Infinity;
       }
     }
 
@@ -1329,6 +1510,8 @@
     }
 
     _stepGame(dt) {
+      this._updateComboWindow();
+
       if (this.currentLevel === null && this.clock >= this.nextDropAt) {
         this._promoteNext();
       }

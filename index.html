@@ -32,9 +32,30 @@
         </div>
       </div>
 
-      <div class="score" aria-label="Счёт">
-        <span class="score__label">Счёт</span>
-        <strong class="score__value" id="score">0</strong>
+      <div class="topbar__controls">
+        <button
+          class="sound-toggle"
+          id="soundToggle"
+          type="button"
+          aria-label="Выключить звук"
+          aria-pressed="true"
+          title="Звук включён"
+        >
+          <svg class="sound-toggle__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+            <path d="M15.5 9a4.2 4.2 0 0 1 0 6" />
+            <path d="M18 6.5a7.7 7.7 0 0 1 0 11" />
+          </svg>
+          <svg class="sound-toggle__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+            <path d="M16 9.5l5 5M21 9.5l-5 5" />
+          </svg>
+        </button>
+
+        <div class="score" aria-label="Счёт">
+          <span class="score__label">Счёт</span>
+          <strong class="score__value" id="score">0</strong>
+        </div>
       </div>
     </header>
 
@@ -66,6 +87,11 @@
       <div class="mode-banner" id="modeBanner" hidden>
         <span class="mode-banner__wide"><span aria-hidden="true">🎯</span> Коснись объекта, чтобы удалить</span>
         <span class="mode-banner__short"><span aria-hidden="true">🎯</span> Коснись объекта</span>
+      </div>
+
+      <div class="combo-pop" id="comboPop" aria-hidden="true">
+        <strong class="combo-pop__title" id="comboPopTitle">COMBO x2!</strong>
+        <span class="combo-pop__bonus" id="comboPopBonus">Бонус ×1.5</span>
       </div>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -102,6 +128,16 @@
 
             <button class="btn-primary" id="restartBtn" type="button">
               Играть снова <span aria-hidden="true">↻</span>
+            </button>
+
+            <button class="btn-challenge" id="challengeBtn" type="button">
+              <span class="btn-challenge__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 3L10.5 13.5" />
+                  <path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z" />
+                </svg>
+              </span>
+              <span>Бросить вызов другу</span>
             </button>
           </div>
         </div>
@@ -166,6 +202,7 @@
     }
   </script>
   <script src="config.js"></script>
+  <script src="audio.js"></script>
   <script src="ads.js"></script>
   <script src="boosters.js"></script>
   <script src="game.js"></script>

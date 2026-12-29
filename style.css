@@ -117,9 +117,83 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   min-height: 72px;
   padding: 12px 16px 5px;
+}
+
+.topbar__controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Кнопка включения/выключения звука */
+.sound-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  border: 1px solid rgba(125, 229, 255, 0.26);
+  border-radius: 11px;
+  color: #93f3ff;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: linear-gradient(180deg, rgba(28, 37, 80, 0.72), rgba(12, 16, 40, 0.82));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 16px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.12s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.sound-toggle:hover {
+  border-color: rgba(125, 229, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 18px rgba(79, 232, 255, 0.22);
+}
+
+.sound-toggle:active {
+  transform: scale(0.92);
+}
+
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.sound-toggle svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+.sound-toggle .sound-toggle__off {
+  display: none;
+}
+
+.sound-toggle.is-muted {
+  color: #8894bb;
+  border-color: rgba(143, 154, 196, 0.2);
+  background: linear-gradient(180deg, rgba(22, 26, 54, 0.65), rgba(11, 13, 30, 0.8));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.sound-toggle.is-muted .sound-toggle__on {
+  display: none;
+}
+
+.sound-toggle.is-muted .sound-toggle__off {
+  display: block;
 }
 
 .brand {
@@ -470,6 +544,68 @@ button {
     0 0 22px rgba(255, 150, 90, 0.16);
 }
 
+/* Всплывающий текст комбо в центре сцены */
+.combo-pop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+  will-change: transform, opacity;
+}
+
+.combo-pop.is-visible {
+  animation: comboPop 1.35s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.combo-pop__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 8.4vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-2.2deg);
+  background: linear-gradient(100deg, #fff8c9 0%, #ffd66b 34%, #ff9de0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 18px rgba(255, 183, 85, 0.55))
+    drop-shadow(0 3px 0 rgba(35, 14, 58, 0.55));
+}
+
+.combo-pop__bonus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 11px;
+  border: 1px solid rgba(255, 220, 130, 0.45);
+  border-radius: 999px;
+  color: #ffe6a6;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  background: rgba(12, 14, 38, 0.88);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(255, 183, 85, 0.24);
+}
+
 /* ==========================================================================
    Экран окончания игры
    ========================================================================== */
@@ -737,6 +873,72 @@ button {
   animation: adPulse 0.9s ease-in-out infinite;
 }
 
+/* «Бросить вызов другу» — вторичная кнопка со стеклянным неоновым контуром */
+.btn-challenge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(125, 220, 255, 0.28);
+  border-radius: 15px;
+  color: #dff5ff;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: linear-gradient(180deg, rgba(25, 36, 78, 0.72), rgba(11, 16, 40, 0.82));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.14s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-challenge:hover {
+  border-color: rgba(125, 220, 255, 0.55);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 22px rgba(79, 190, 255, 0.18);
+}
+
+.btn-challenge:active {
+  transform: scale(0.975);
+}
+
+.btn-challenge:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.btn-challenge__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(125, 229, 255, 0.22);
+  border-radius: 8px;
+  color: #8ceaff;
+  background: rgba(79, 232, 255, 0.12);
+}
+
+.btn-challenge__icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
 /* ==========================================================================
    Панель бустеров
    ========================================================================== */
@@ -1002,6 +1204,28 @@ button {
   50% { opacity: 0.62; transform: scale(0.95); }
 }
 
+@keyframes comboPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -42%) scale(0.55) rotate(-3deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12) rotate(1deg);
+  }
+  24% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(-50%, -52%) scale(1.02) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -70%) scale(1.06) rotate(0deg);
+  }
+}
+
 /* ==========================================================================
    Адаптивность
    ========================================================================== */
@@ -1031,6 +1255,21 @@ button {
 
   .score__value {
     font-size: clamp(2rem, 8.6vw, 2.8rem);
+  }
+
+  .topbar__controls {
+    gap: 6px;
+  }
+
+  .sound-toggle {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+  }
+
+  .sound-toggle svg {
+    width: 16px;
+    height: 16px;
   }
 
   .meta {
@@ -1093,13 +1332,81 @@ button {
   .btn-revive {
     height: 46px;
   }
+
+  .btn-challenge {
+    height: 40px;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+}
+
+/* На маленьких портретных экранах прячем декоративную иконку game over,
+   чтобы все три кнопки гарантированно помещались без прокрутки. */
+@media (max-height: 600px) and (orientation: portrait) {
+  .gameover__icon {
+    display: none;
+  }
+
+  .gameover__eyebrow {
+    margin-bottom: 5px;
+  }
 }
 
 /* Узкие экраны (320 px) */
 @media (max-width: 360px) {
   .topbar {
+    gap: 6px;
     padding-right: 14px;
     padding-left: 14px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand__mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 17px;
+  }
+
+  .brand__kicker {
+    margin-bottom: 4px;
+    font-size: 7.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .brand__name {
+    font-size: 12px;
+  }
+
+  .topbar__controls {
+    gap: 6px;
+  }
+
+  .sound-toggle {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+  }
+
+  .sound-toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .score__label {
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .score__value {
+    font-size: clamp(1.95rem, 9.8vw, 2.25rem);
+  }
+
+  .score__value.is-long {
+    font-size: clamp(1.45rem, 7.2vw, 1.8rem);
   }
 
   .meta {
@@ -1174,6 +1481,17 @@ button {
 
   .score__value {
     font-size: clamp(1.75rem, 6.8vw, 2.4rem);
+  }
+
+  .sound-toggle {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+  }
+
+  .sound-toggle svg {
+    width: 15px;
+    height: 15px;
   }
 
   .meta {
@@ -1254,9 +1572,21 @@ button {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 12px;
+    gap: 10px;
     min-height: 0;
     padding: 8px 8px 0;
+  }
+
+  .topbar__controls {
+    flex-direction: row-reverse;
+    align-self: flex-start;
+    gap: 8px;
+  }
+
+  .sound-toggle {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
   }
 
   .score {
@@ -1335,6 +1665,22 @@ button {
     top: 7px;
     padding: 5px 10px;
     font-size: 10px;
+  }
+
+  .combo-pop {
+    gap: 4px;
+    max-width: calc(100% - 12px);
+  }
+
+  .combo-pop__title {
+    font-size: clamp(1.05rem, 4.8vh, 1.6rem);
+    letter-spacing: -0.02em;
+  }
+
+  .combo-pop__bonus {
+    padding: 3px 8px;
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
   }
 
   .toast {
@@ -1439,6 +1785,23 @@ button {
   .btn-revive__icon svg {
     width: 13px;
     height: 13px;
+  }
+
+  .btn-challenge {
+    height: 36px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+
+  .btn-challenge__icon {
+    width: 21px;
+    height: 21px;
+    border-radius: 7px;
+  }
+
+  .btn-challenge__icon svg {
+    width: 12px;
+    height: 12px;
   }
 
   .toast.is-overlay {
